@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphet"
+version = "0.1.0"
+description = "Explicit workflow library built on pydantic-graph"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.13.4",
+    "pydantic-graph>=2.2.0",
+    "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+ai = ["pydantic-ai>=2.2.0"]
+cli = ["click>=8.1"]
+serve = ["fastapi>=0.115", "uvicorn[standard]>=0.34"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[project.scripts]
+graphet = "graphet.cli:main"
+graphet-serve = "graphet.serve:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pydantic-ai>=2.2.0",
+    "click>=8.1",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+]

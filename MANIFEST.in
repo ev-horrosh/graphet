@@ -1,0 +1,3 @@
+# Package data for sdist. examples/ and docs/ are optional for the minimal tree.
+include LICENSE README.md AGENTS.md
+recursive-include src/graphet *
